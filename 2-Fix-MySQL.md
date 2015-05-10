@@ -4,7 +4,7 @@ Fix MySQL ibdata1 default config, changing from 1 database file to 1 file per ta
 
 Add MySQL configuration so a tablespace file is created for each table. 
 
-Find ```mysqld``` in the file and add ```innodb_file_per_table = 1``` as the first line. 
+Find ```mysqld``` in the file and add ```innodb_file_per_table = 1``` at the first line of [mysqld] block. 
 
 File should look as below.
 
@@ -13,7 +13,7 @@ File should look as below.
     # * Basic Settings
     #
     innodb_file_per_table = 1
-
+    
 
 Restart MySQL server
 
