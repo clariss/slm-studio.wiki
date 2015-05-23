@@ -37,3 +37,25 @@ Enter:
 
     user name: nagiosadmin 
     password: [as entered in 1. Nagios admin password] 
+
+
+Enable NDOUTILS (to connect Nagios3 to the MySQL database):
+
+Edit /etc/nagios3/nagios.cfg and change or append the following line:
+
+    broker_module=/usr/lib/ndoutils/ndomod-mysql-3x.o config_file=/etc/nagios3/ndomod.cfg
+
+Restart Nagios3:
+
+    /etc/init.d/nagios3 restart
+
+
+After configuring Nagios to use the NDO utilities broker module, you have to enable the NDO utilities daemon.  
+
+Edit /etc/default/ndoutils and change the setting below:
+
+    ENABLE_NDOUTILS=1
+
+and start the daemon:
+
+    /etc/init.d/ndoutils start
